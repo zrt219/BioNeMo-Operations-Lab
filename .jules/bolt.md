@@ -1,0 +1,3 @@
+## 2024-05-14 - Clinical Regex Compilation Overhead
+**Learning:** `_compiled_context_lexicon` in `openmed.clinical.context` builds an array of complex regular expressions across large clinical cue lexicons (historical, negation, uncertainty, etc). Calling it repeatedly inside functions that evaluate every single span (like `scan_context_cues`, `_scope_bounds`) caused severe performance bottlenecks because it recompiled the regexes on every call.
+**Action:** Always memoize deterministic, heavily-invoked regex compilations or lexicon generations using `@functools.lru_cache` in text processing pipelines (especially in `openmed.clinical`) to avoid repeated, expensive string evaluations.
