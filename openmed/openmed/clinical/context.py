@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable, Iterator, Mapping, Sequence
+from functools import lru_cache
 from dataclasses import dataclass, replace
 from datetime import date
 from typing import Any, Literal
@@ -154,6 +155,10 @@ class _CompiledContextLexicon:
     backward_context_cues: frozenset[str]
 
 
+
+# Cache regex compilations for clinical cues to prevent severe performance
+# bottlenecks during repeated span evaluations.
+@lru_cache(maxsize=32)
 def _compiled_context_lexicon(language: str | None = None) -> _CompiledContextLexicon:
     lexicon = get_clinical_cue_lexicon(language)
     token_boundaries = lexicon.token_boundaries
