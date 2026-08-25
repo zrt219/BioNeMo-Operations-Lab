@@ -186,7 +186,7 @@ def _cue_matches(text: str, cue: object) -> bool:
     return _cue_pattern(normalized_cue).search(text) is not None
 
 
-@lru_cache(maxsize=512)
+@lru_cache(maxsize=1024)
 def _cue_pattern(cue: str) -> re.Pattern[str]:
     escaped = re.escape(cue).replace(r"\ ", r"\s+")
     prefix = r"(?<!\w)"
