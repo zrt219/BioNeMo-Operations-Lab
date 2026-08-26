@@ -1,0 +1,11 @@
+--- openmed/openmed/clinical/context.py
++++ openmed/openmed/clinical/context.py
+@@ -156,6 +156,8 @@
+     backward_context_cues: frozenset[str]
+
+
++# ⚡ Bolt: Cache compiled context lexicon regexes to avoid expensive
++# compilation during high-throughput execution across span assertions.
+ @functools.lru_cache(maxsize=16)
+ def _compiled_context_lexicon(language: str | None = None) -> _CompiledContextLexicon:
+     lexicon = get_clinical_cue_lexicon(language)
