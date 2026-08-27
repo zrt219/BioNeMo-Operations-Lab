@@ -7,6 +7,8 @@ corpora and gated terminology assets.
 
 from __future__ import annotations
 
+import functools
+import types
 import unicodedata
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -236,7 +238,8 @@ def available_section_languages() -> tuple[str, ...]:
     return tuple(sorted(_LEXICONS))
 
 
-def section_header_aliases(language: str | None = None) -> dict[str, str]:
+@functools.lru_cache(maxsize=16)
+def section_header_aliases(language: str | None = None) -> Mapping[str, str]:
     """Return raw section header aliases mapped to canonical section keys."""
 
     languages = (
@@ -249,16 +252,17 @@ def section_header_aliases(language: str | None = None) -> dict[str, str]:
             aliases[canonical] = canonical
             for header in headers:
                 aliases[header] = canonical
-    return aliases
+    return types.MappingProxyType(aliases)
 
 
-def normalized_section_header_aliases(language: str | None = None) -> dict[str, str]:
+@functools.lru_cache(maxsize=16)
+def normalized_section_header_aliases(language: str | None = None) -> Mapping[str, str]:
     """Return normalized section header aliases mapped to canonical keys."""
 
-    return {
+    return types.MappingProxyType({
         normalize_section_header(header): canonical
         for header, canonical in section_header_aliases(language).items()
-    }
+    })
 
 
 def section_lexicon_stats(

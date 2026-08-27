@@ -1,0 +1,3 @@
+## 2024-08-27 - Memoize deterministic regex compilations in NLP pipelines
+**Learning:** In openmed text processing pipelines, compiling deterministic regex patterns or lexicons dynamically inside functions called during string/span evaluations (e.g. `_compiled_context_lexicon` in `openmed.clinical.context`) creates a severe performance bottleneck.
+**Action:** Always memoize these functions using `@functools.lru_cache`, ensuring that the function signature contains explicitly typed, hashable arguments and returns an immutable object (e.g., `MappingProxyType`, `tuple`, or frozen dataclass) to prevent downstream callers from modifying the cached state.
