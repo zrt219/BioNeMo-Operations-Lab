@@ -1,0 +1,3 @@
+## 2024-05-24 - Memoize deterministic regex compilations and lexicon generation in text-processing pipelines
+**Learning:** In NLP or text-processing pipelines (e.g., within `openmed.clinical`), deterministic operations like regex compilations (`re.compile`) and lexicon generation are extremely expensive if called repeatedly per string evaluation. Without memoization, functions like `_compiled_context_lexicon` cause severe performance bottlenecks during span evaluations.
+**Action:** Always memoize deterministic regex compilations and lexicon generation (e.g., using `@functools.lru_cache`) when they are repeatedly called per string or span evaluation, provided the return type is immutable (e.g., a frozen dataclass).
