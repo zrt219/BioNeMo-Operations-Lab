@@ -1,0 +1,3 @@
+## 2024-08-29 - [Cache deterministic regex compilations]
+**Learning:** Deterministic regular expression compilation during text processing (e.g. NLP tasks) creates significant overhead when performed repeatedly, blocking the CPU. The `openmed.clinical.context` module builds heavy and complex alternated regular expressions out of cue lexicons over and over.
+**Action:** When working on NLP pipelines, aggressively identify regex compilation and text span transformations. Memoize expensive object constructions (like `_compiled_context_lexicon`) using `functools.lru_cache` to drastically reduce processing time.
