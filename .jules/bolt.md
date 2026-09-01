@@ -1,0 +1,3 @@
+## 2024-05-18 - Missing Memoization for Regex Compilations
+**Learning:** `_compiled_context_lexicon` function inside `openmed/openmed/clinical/context.py` compiles multiple heavy regular expressions dynamically without memoization. The function is called for every span context resolution (`resolve_temporality`, `resolve_uncertainty`, etc), leading to severe performance bottlenecks.
+**Action:** Always memoize deterministic regex compilations and lexicon generation in NLP pipelines (e.g. `openmed.clinical`) using `@functools.lru_cache` to prevent bottlenecks during repeated string/span evaluations. Make sure to only cache hashable parameters.

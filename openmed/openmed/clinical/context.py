@@ -35,7 +35,9 @@ Sibling axes such as experiencer and absolute-date timeline normalization
 
 from __future__ import annotations
 
+import functools
 import re
+import types
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import date
@@ -154,6 +156,7 @@ class _CompiledContextLexicon:
     backward_context_cues: frozenset[str]
 
 
+@functools.lru_cache(maxsize=None)
 def _compiled_context_lexicon(language: str | None = None) -> _CompiledContextLexicon:
     lexicon = get_clinical_cue_lexicon(language)
     token_boundaries = lexicon.token_boundaries
@@ -195,7 +198,7 @@ def _compiled_context_lexicon(language: str | None = None) -> _CompiledContextLe
             ),
             token_boundaries=token_boundaries,
         ),
-        category_by_text=_cue_category_lookup(lexicon),
+        category_by_text=types.MappingProxyType(_cue_category_lookup(lexicon)),
         backward_context_cues=frozenset(
             _normalize_cue_text(cue) for cue in lexicon.backward
         ),
